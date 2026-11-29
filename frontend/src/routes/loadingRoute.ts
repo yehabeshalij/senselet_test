@@ -123,7 +123,14 @@ router.get('/warehouse-items', async (req: Request, res: Response) => {
 
     const pendingRows = candidateItems
   .map((item: any) => ({ item, remaining: computeRemaining(item) }))
-  .filter(({ remaining }: any) => remaining.remainingWeight > -0.1)
+  // .filter(({ remaining }: any) => remaining.remainingWeight > -0.1)
+  .filter(({ item, remaining }: any) => {
+  // ያለ ኪሎ (0) የተመዘገበ ነጠላ እቃ፦ ንቁ ጭነት ከሌለው ብቻ ይታያል
+  if (!item.isMultiPackage && item.weight <= 0) {
+    return !(item.loadings || []).some((l: any) => l.isActive);
+  }
+  return remaining.remainingWeight > -0.1;
+})
   .map(({ item, remaining }: any) => {
     let displayDescription = item.description;
 
@@ -438,7 +445,7 @@ router.post('/trucks', requireRole('LOADER', 'OFFICE', 'OWNER'), async (req: Req
         driverPhone: driverPhone || null,
         ownerName: ownerName || null,
         ownerPhone: ownerPhone || null,
-        loaderStaff: loaderStaff || 'ክንፈ',
+        loaderStaff: loaderStaff || 'person',
         entryDate: entryDate || null,
         loadingStartDate: loadingStartDate || null,
         status: 'ACTIVE',
@@ -578,8 +585,10 @@ router.post('/trucks/:truckId/load', requireRole('LOADER', 'OFFICE', 'OWNER'), a
     }
 
     const remaining = computeRemaining(cargoItem);
+    // const weightNum = Number(weight);
+    // if (weightNum <= 0 || weightNum > remaining.remainingWeight + 0.001) {
     const weightNum = Number(weight);
-    if (weightNum <= 0 || weightNum > remaining.remainingWeight + 0.001) {
+if (isNaN(weightNum) || weightNum < 0 || weightNum > remaining.remainingWeight + 0.001) {
       res.status(400).json({ success: false, error: `⚠️ የገባው ክብደት ትክክል አይደለም (ቀሪ፦ ${remaining.remainingWeight} ኪ.ግ)` });
       return;
     }
@@ -671,7 +680,8 @@ router.post('/trucks/:truckId/load-batch', requireRole('LOADER', 'OFFICE', 'OWNE
         return;
       }
       const remaining = computeRemaining(cargo);
-      if (Number(it.weight) <= 0 || Number(it.weight) > remaining.remainingWeight + 0.001) {
+      // if (Number(it.weight) <= 0 || Number(it.weight) > remaining.remainingWeight + 0.001) {
+      if (isNaN(Number(it.weight)) || Number(it.weight) < 0 || Number(it.weight) > remaining.remainingWeight + 0.001) {
         res.status(400).json({ success: false, error: `⚠️ የ${cargo.description} ክብደት ትክክል አይደለም (ቀሪ፦ ${remaining.remainingWeight} ኪ.ግ)` });
         return;
       }
@@ -1091,12 +1101,20 @@ for (const key in grouped) {
     const restMatch = cg.description.match(/^\d+\s*(.*)$/);
     const itemName = restMatch ? restMatch[1].trim() : cg.description.trim();
 
+    // let qty = 0;
+    // if (cg.isMultiPackage) {
+    //   qty = cg.weights.length;
+    // } else if (originalQty !== null && cg.originalWeight) {
+    //   qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
+    // }
     let qty = 0;
-    if (cg.isMultiPackage) {
-      qty = cg.weights.length;
-    } else if (originalQty !== null && cg.originalWeight) {
-      qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
-    }
+if (cg.isMultiPackage) {
+  qty = cg.weights.length;
+} else if (originalQty !== null && cg.originalWeight) {
+  qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
+} else if (originalQty !== null) {
+  qty = originalQty;
+}
 
     return { itemName, qty, weights: cg.weights as number[], totalW, shortageReason: cg.shortageReason as string | null };
   });
@@ -1445,12 +1463,21 @@ router.get('/trucks/:truckId/export-excel', requireRole('OFFICE', 'OWNER'), asyn
   const perCargo = Object.values(g._cargoGroups).map((cg: any) => {
     const totalW = Number(cg.weights.reduce((s: number, w: number) => s + w, 0).toFixed(2));
     const originalQty = parseLeadingQty(cg.description);
+    // let qty = 0;
+    // if (cg.isMultiPackage) {
+    //   qty = cg.weights.length;
+    // } else if (originalQty !== null && cg.originalWeight) {
+    //   qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
+    // }
+
     let qty = 0;
-    if (cg.isMultiPackage) {
-      qty = cg.weights.length;
-    } else if (originalQty !== null && cg.originalWeight) {
-      qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
-    }
+if (cg.isMultiPackage) {
+  qty = cg.weights.length;
+} else if (originalQty !== null && cg.originalWeight) {
+  qty = Math.max(0, Math.round(originalQty * totalW / cg.originalWeight));
+} else if (originalQty !== null) {
+  qty = originalQty;
+}
     const restMatch = cg.description.match(/^\d+\s*(.*)$/);
     const itemName = restMatch ? restMatch[1].trim() : cg.description.trim();
     return { itemName, qty };
@@ -1493,7 +1520,7 @@ router.get('/trucks/:truckId/export-excel', requireRole('OFFICE', 'OWNER'), asyn
     // 🏢 ራስጌ - የድርጅት ስም
    sheet.mergeCells('A1:K1');
     const titleRow = sheet.getRow(1);
-    titleRow.getCell(1).value = 'ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ የግል ድርጅት  |  Senselet Dry Cargo Services';
+    titleRow.getCell(1).value = 'ይመኔ የደረቅ ጭነት አገልግሎት መስጫ የግል ድርጅት  |  yimene Dry Cargo Services';
     titleRow.getCell(1).font = { size: 15, bold: true, color: { argb: 'FF166534' } };
     titleRow.getCell(1).alignment = { horizontal: 'center' };
     titleRow.height = 24;

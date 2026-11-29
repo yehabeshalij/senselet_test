@@ -56,8 +56,8 @@ const ownerPinLimiter = rateLimit({
 const allowedOrigins = [
   'https://yimenelogistics.app.aletcloud.com',
   'https://backend1.app.aletcloud.com',
-  'https://senselet-test.vercel.app',
-  'https://senselet-test-git-main-alexos-projects-91db6b69.vercel.app',
+  'https://yimene-test.vercel.app',
+  'https://yimene-test-git-main-alexos-projects-91db6b69.vercel.app',
   'https://yimenelogistics.app.aletcloud.com',
   'https://backend.app.aletcloud.com',
   'http://localhost:5173',

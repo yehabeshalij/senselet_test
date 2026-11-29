@@ -638,7 +638,7 @@ useEffect(() => {
             }}>
               <img
                 src="/logo3.jpg"
-                alt="Senselet Dry Cargo Logo"
+                alt="yimene Dry Cargo Logo"
                 className="header-logo"
               />
             </div>
@@ -651,7 +651,7 @@ useEffect(() => {
                 fontWeight: '700',
                 fontFamily: 'sans-serif'
               }}>
-                ሰንሰለት የደረቅ ጭነት አገልግሎት ድርጅት
+                ይመኔ የደረቅ ጭነት አገልግሎት ድርጅት
               </h2>
               <span className="header-title-sub" style={{
                 color: '#15803d',
@@ -659,7 +659,7 @@ useEffect(() => {
                 display: 'block',
                 marginTop: '8px'
               }}>
-                Senselet Dry Cargo Services
+                yimene Dry Cargo Services
               </span>
             </div>
 
@@ -1022,13 +1022,13 @@ useEffect(() => {
                   {/* 2. 🎯 የመሃል አርእስት */}
                   <div style={{ flex: '2', textAlign: 'center', padding: '0 2px' }}>
                     <div style={{ fontWeight: '900', fontSize: '12px', color: '#166534', lineHeight: '1.2' }}>
-                      ሰንሰለት የደረቅ ጭነት
+                      ይመኔ የደረቅ ጭነት
                     </div>
                     <div style={{ fontSize: '10px', fontWeight: '800', color: '#15803d', marginTop: '1px' }}>
                       አገልግሎት መስጫ ድርጅት
                     </div>
                     <div style={{ fontSize: '8px', fontWeight: '700', color: '#475569', marginTop: '1px' }}>
-                      Senselet Dry Cargo Services
+                      yimene Dry Cargo Services
                     </div>
                   </div>
 
@@ -1041,7 +1041,7 @@ useEffect(() => {
                       ዝቅ ብሎ ሃጂ ቱሬ ህንጻ ጎን
                     </div>
                     <div style={{ color: '#166534', fontWeight: '800', fontSize: '7px', whiteSpace: 'nowrap' }}>
-                      ሰንሰለት (ይመኔ) መጋዘን
+                      ይመኔ (ይመኔ) መጋዘን
                     </div>
                     <div style={{ marginTop: '2px', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '1px', fontFamily: 'monospace', fontSize: '8px', fontWeight: 'bold', color: '#0284c7' }}>
                       <span>📞 0900972959</span>
@@ -1106,7 +1106,7 @@ useEffect(() => {
 
                 {/* 7. የምስጋና ጽሁፍ */}
                 <div style={{ textAlign: 'center', marginTop: '12px', fontSize: '10px', fontWeight: 'bold' }}>
-                  * ስለመረጡን እናመሰግናለን ! ሰንሰለት *
+                  * ስለመረጡን እናመሰግናለን ! ይመኔ *
                 </div>
 
               </div>

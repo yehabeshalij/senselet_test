@@ -98,7 +98,7 @@ export default function StaffQuickExpense() {
   // 🌗 የተመረጠው ገጽታ (dark/light) በ localStorage ተቀምጦ ሪፍሬሽ ቢደረግም እንደተመረጠው ይቆያል
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
-      const savedTheme = window.localStorage.getItem('senselet_staff_theme');
+      const savedTheme = window.localStorage.getItem('yimene_staff_theme');
       if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
     }
     return 'light';
@@ -106,7 +106,7 @@ export default function StaffQuickExpense() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('senselet_staff_theme', theme);
+      window.localStorage.setItem('yimene_staff_theme', theme);
     }
   }, [theme]);
 
@@ -377,7 +377,7 @@ export default function StaffQuickExpense() {
 
       <div style={{ maxWidth: '480px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
-        {/* 🏢 BRANDING HEADER - SENSELET DRY CARGO SERVICES */}
+        {/* 🏢 BRANDING HEADER - yimene DRY CARGO SERVICES */}
         <div style={{
           backgroundColor: colors.cardBg,
           padding: '16px',
@@ -412,7 +412,7 @@ export default function StaffQuickExpense() {
             }}>
               <img
                 src="/logo3.jpg"
-                alt="Senselet Logo"
+                alt="yimene Logo"
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
             </div>
@@ -425,10 +425,10 @@ export default function StaffQuickExpense() {
               textAlign: 'center'
             }}>
               <span className="sq-brand-title" style={{ fontWeight: '900', color: '#2e7d32', lineHeight: '1.3' }}>
-                ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ ድርጅት
+                ይመኔ የደረቅ ጭነት አገልግሎት መስጫ ድርጅት
               </span>
               <span className="sq-brand-sub" style={{ fontWeight: '800', color: '#388e3c', letterSpacing: '0.3px' }}>
-                Senselet Dry Cargo Services
+                yimene Dry Cargo Services
               </span>
             </div>
           </div>

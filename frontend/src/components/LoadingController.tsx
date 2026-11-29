@@ -112,14 +112,14 @@ function getEthiopianDate(date: Date): string {
 }
 
 const TRUCK_TYPES = ['Isuzu', 'FSR', 'Casoni', 'ተሳቢ'];
-const LOADER_STAFF_OPTIONS = ['ክንፈ', 'ብርሀኑ', 'አሌክስ'];
+const LOADER_STAFF_OPTIONS = ['person', 'ብርሀኑ', 'አሌክስ'];
 const NON_KG_ITEM_PRESETS = ['ሶፍት', 'ዳይፐር', 'ፍራሽ ትልቁ', 'ፍራሽ ትንሹ', 'ማጠጫ', 'ጀሪካን', 'ኮንዲት', 'ፒፒሲ' , 'ሌላ እቃ'];
 const WAREHOUSE_PAGE_SIZE = 20;
 const ARCHIVES_PAGE_SIZE = 15;
 
 const emptyTruckFields = {
   plateNumber: '', truckType: '', driverName: '', driverPhone: '',
-  ownerName: '', ownerPhone: '', loaderStaff: 'ክንፈ',
+  ownerName: '', ownerPhone: '', loaderStaff: 'person',
   entryDate: '', loadingStartDate: ''
 };
 
@@ -445,10 +445,15 @@ const removeActiveTruck = async (index: number) => {
         showToast(res.message || `✔️ ${chosenPkgs.length} ኬሻዎች ታርጋ ${targetTruck.plateNumber} ላይ ተጭነዋል!`, 'success');
       } else {
         const shortageW = shortage?.hasShortage ? Number(shortage.shortageWeight) : 0;
-        if (shortageW >= row.weight) {
-          showToast('⚠️ የቅናሽ ክብደት ከጠቅላላው ክብደት እኩል ወይም መብለጥ አይችልም!', 'error');
-          return;
-        }
+        // if (shortageW >= row.weight) {
+        //   showToast('⚠️ የቅናሽ ክብደት ከጠቅላላው ክብደት እኩል ወይም መብለጥ አይችልም!', 'error');
+        //   return;
+        // }
+
+        if (shortageW > 0 && shortageW >= row.weight) {
+  showToast('⚠️ የቅናሽ ክብደት ከጠቅላላው ክብደት እኩል ወይም መብለጥ አይችልም!', 'error');
+  return;
+}
         if (shortage?.hasShortage && !shortage.shortageReason) {
           showToast('⚠️ የቅናሽ ምክንያት ይምረጡ!', 'error');
           return;
@@ -777,7 +782,7 @@ const togglePayoutCollapse = (truckId: string) => {
                 style={{ width: '110px', height: '80px', objectFit: 'fill' }}
               />
               <h1 style={{ margin: 0, fontSize: '16px', fontWeight: '900', letterSpacing: '-0.5px' }}>
-                <span style={{ fontSize: '24px' }}>ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
+                <span style={{ fontSize: '24px' }}>ይመኔ የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
                 የአስጫኝ እና የመኪና አስገቢ ማዕከል
               </h1>
             </div>
@@ -844,7 +849,7 @@ const togglePayoutCollapse = (truckId: string) => {
               </div>
               <div className="form-field-group">
                 <label className="form-field-label" style={{ color: '#2563eb' }}><span>👷</span> አስጫኝ ሰራተኛ</label>
-                <select value={activeTruck?.loaderStaff || 'ክንፈ'} onChange={e => updateActiveTruckField('loaderStaff', e.target.value)} className="form-select-box">
+                <select value={activeTruck?.loaderStaff || 'person'} onChange={e => updateActiveTruckField('loaderStaff', e.target.value)} className="form-select-box">
                   {LOADER_STAFF_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>

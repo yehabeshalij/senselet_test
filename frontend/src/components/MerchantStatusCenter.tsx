@@ -342,7 +342,7 @@ const [editingPhones, setEditingPhones] = useState<{ [key: string]: string }>({}
       ? tx.items.map((i: any) => i.description || i.name).join(', ') 
       : (tx.goodsDescription || "እቃ");
 
-    const customMessage = `ውድ ደንበኛችን በቀን ${formattedEthioDate} በ ${timeStr}✨ "${itemsList}" ✨ ሰንሰለት የደረቅ ጭነት አገልግሎት ድርጅት መጋዘን ገብቷል።`;
+    const customMessage = `ውድ ደንበኛችን በቀን ${formattedEthioDate} በ ${timeStr}✨ "${itemsList}" ✨ ይመኔ የደረቅ ጭነት አገልግሎት ድርጅት መጋዘን ገብቷል።`;
 
     try {
       const response = await fetch(SMS_SEND_URL, {
@@ -456,7 +456,7 @@ const [editingPhones, setEditingPhones] = useState<{ [key: string]: string }>({}
                 style={{ width: '110px', height: '80px', objectFit: 'fill' }}
               />
               <h1 style={{ margin: 0, fontSize: '16px', fontWeight: '900', letterSpacing: '-0.5px' }}>
-                <span style={{ fontSize: '22px' }}>ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ ድርጅት<br/></span>
+                <span style={{ fontSize: '22px' }}>ይመኔ የደረቅ ጭነት አገልግሎት መስጫ ድርጅት<br/></span>
                 መጋዘን የገቡ እቃዎች መከታተያ እና SMS መላኪያ
               </h1>
             </div>

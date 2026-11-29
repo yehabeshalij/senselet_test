@@ -25,7 +25,7 @@ function getEthiopianDateTime() {
 export default function RoleSelector({ onSelectRole }: { onSelectRole: (role: string) => void }) {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('senselet_role_selector_theme');
+      const saved = window.localStorage.getItem('yimene_role_selector_theme');
       if (saved === 'dark' || saved === 'light') return saved;
     }
     return 'dark';
@@ -33,7 +33,7 @@ export default function RoleSelector({ onSelectRole }: { onSelectRole: (role: st
   const [clock, setClock] = useState(getEthiopianDateTime());
 
   useEffect(() => {
-    if (typeof window !== 'undefined') window.localStorage.setItem('senselet_role_selector_theme', theme);
+    if (typeof window !== 'undefined') window.localStorage.setItem('yimene_role_selector_theme', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -80,8 +80,8 @@ export default function RoleSelector({ onSelectRole }: { onSelectRole: (role: st
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '26px', textAlign: 'center' }}>
         {/* 🎯 ትልቅ ሎጎ (64px → 100px) */}
-        <img src="/logo3.jpg" alt="Senselet Logo" style={{ width: '100px', height: '100px', objectFit: 'contain', borderRadius: '18px', backgroundColor: '#fff', padding: '8px', marginBottom: '14px', boxShadow: '0 8px 22px rgba(0,0,0,0.2)' }} />
-        <h1 style={{ color: colors.textMain, fontSize: '18px', fontWeight: 900, margin: 0, lineHeight: 1.4 }}>ሰንሰለት የደረቅ ጭነት አገልግሎት ድርጅት</h1>
+        <img src="/logo3.jpg" alt="yimene Logo" style={{ width: '100px', height: '100px', objectFit: 'contain', borderRadius: '18px', backgroundColor: '#fff', padding: '8px', marginBottom: '14px', boxShadow: '0 8px 22px rgba(0,0,0,0.2)' }} />
+        <h1 style={{ color: colors.textMain, fontSize: '18px', fontWeight: 900, margin: 0, lineHeight: 1.4 }}>ይመኔ የደረቅ ጭነት አገልግሎት ድርጅት</h1>
         <p style={{ color: colors.textMuted, fontSize: '13px', margin: '6px 0 0 0' }}>እባክዎ የስራ ሚናዎን ይምረጡ</p>
       </div>
 

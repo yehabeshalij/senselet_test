@@ -72,7 +72,7 @@ const [activeTab, setActiveTab] = useState<'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a
                 style={{ width: '110px', height: '80px', objectFit: 'fill' }}
               />
               <h1 style={{ margin: 0, fontSize: '13px', fontWeight: '900', letterSpacing: '-0.5px' }}>
-                <span style={{ fontSize: '24px' }}>ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
+                <span style={{ fontSize: '24px' }}>ይመኔ የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
                 ሁሉንም የጭነት እንቅስቃሴዎች መከታተያ እና መቆጣጠሪያ ገጽ
               </h1>
             </div>

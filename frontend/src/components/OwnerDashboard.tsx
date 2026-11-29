@@ -66,7 +66,7 @@ export default function OwnerDashboard() {
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
-      const savedTheme = window.localStorage.getItem('senselet_owner_theme');
+      const savedTheme = window.localStorage.getItem('yimene_owner_theme');
       if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
     }
     return 'light';
@@ -74,7 +74,7 @@ export default function OwnerDashboard() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('senselet_owner_theme', theme);
+      window.localStorage.setItem('yimene_owner_theme', theme);
     }
   }, [theme]);
 
@@ -326,11 +326,11 @@ export default function OwnerDashboard() {
 
           <div className="sl-brand">
             <div className="sl-brand__logo-wrap">
-              <img src="/logo3.jpg" alt="Senselet Logo" />
+              <img src="/logo3.jpg" alt="yimene Logo" />
             </div>
             <div className="sl-brand__text">
-              <span className="sl-brand__title">ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ የግል ድርጅት</span>
-              <span className="sl-brand__subtitle">Senselet Dry Cargo Services</span>
+              <span className="sl-brand__title">ይመኔ የደረቅ ጭነት አገልግሎት መስጫ የግል ድርጅት</span>
+              <span className="sl-brand__subtitle">yimene Dry Cargo Services</span>
             </div>
           </div>
 

@@ -65,7 +65,7 @@ function AppContent() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#1e293b', color: '#fff', padding: '10px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '14px', fontFamily: 'sans-serif' }}>
-        <span style={{ fontWeight: 'bold' }}>ሰንሰለት የደረቅ ጭነት አገልግሎት ድርጅት</span>
+        <span style={{ fontWeight: 'bold' }}>ይመኔ የደረቅ ጭነት አገልግሎት ድርጅት</span>
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
           <span>👤 {staff.fullName} ፡ {ROLE_LABELS[staff.role]}</span>
           <button onClick={logout} style={{ padding: '4px 10px', borderRadius: '4px', border: 'none', background: '#dc2626', color: '#fff', fontWeight: 'bold', cursor: 'pointer' }}>ውጣ</button>

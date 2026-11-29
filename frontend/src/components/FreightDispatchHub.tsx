@@ -812,7 +812,7 @@ const handleRemoveLocation = (idx: number) => {
                 style={{ width: '110px', height: '80px', objectFit: 'fill' }}
               />
               <h1 style={{ margin: 0, fontSize: '22px', fontWeight: '900', letterSpacing: '-0.5px' }}>
-                <span style={{ fontSize: '28px' }}>ሰንሰለት የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
+                <span style={{ fontSize: '28px' }}>ይመኔ የደረቅ ጭነት አገልግሎት መስጫ<br/></span>
                 ጭነት መከታተያ እና መመዝገቢያ
               </h1>
             </div>
