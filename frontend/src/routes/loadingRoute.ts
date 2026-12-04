@@ -124,13 +124,26 @@ router.get('/warehouse-items', async (req: Request, res: Response) => {
     const pendingRows = candidateItems
   .map((item: any) => ({ item, remaining: computeRemaining(item) }))
   // .filter(({ remaining }: any) => remaining.remainingWeight > -0.1)
-  .filter(({ item, remaining }: any) => {
+  // .filter(({ item, remaining }: any) => {
   // ያለ ኪሎ (0) የተመዘገበ ነጠላ እቃ፦ ንቁ ጭነት ከሌለው ብቻ ይታያል
-  if (!item.isMultiPackage && item.weight <= 0) {
+//   if (!item.isMultiPackage && item.weight <= 0) {
+//     return !(item.loadings || []).some((l: any) => l.isActive);
+//   }
+//   return remaining.remainingWeight > -0.1;
+// })
+.filter(({ item, remaining }: any) => {
+  // Multi-Pack፦ ያልተጫነ ኬሻ ካለ ብቻ ይታያል
+  if (item.isMultiPackage) return remaining.remainingPkgs.length > 0;
+
+  // ያለ ኪሎ (0) የተመዘገበ እቃ፦ ንቁ ጭነት ከሌለው ብቻ ይታያል
+  if (item.weight <= 0) {
     return !(item.loadings || []).some((l: any) => l.isActive);
   }
-  return remaining.remainingWeight > -0.1;
+
+  // ክብደት ያለው እቃ፦ ቀሪ ካለ ብቻ ይታያል (ሙሉ ከተጫነ ይጠፋል)
+  return remaining.remainingWeight > 0.001;
 })
+
   .map(({ item, remaining }: any) => {
     let displayDescription = item.description;
 
@@ -888,6 +901,40 @@ router.patch('/warehouse-items/:cargoItemId/correct', async (req: Request, res: 
   } catch (error: any) {
     console.error('❌ ማስተካከል አልተቻለም:', error);
     res.status(500).json({ success: false, error: 'ማስተካከል አልተቻለም' });
+  }
+});
+
+// DELETE /api/loading/warehouse-items/:cargoItemId
+// በስህተት/በኔትወርክ ችግር ድጋሚ የተመዘገበ እቃ ማጥፊያ (ተጭኖ ያልጀመረ ብቻ)
+router.delete('/warehouse-items/:cargoItemId', requireRole('LOADER', 'OFFICE', 'OWNER'), async (req: Request, res: Response) => {
+  try {
+    const cargoItemId = String(req.params.cargoItemId);
+
+    const cargoItem = await prisma.cargoItem.findUnique({
+      where: { id: cargoItemId },
+      include: { loadings: true }
+    });
+    if (!cargoItem) {
+      res.status(404).json({ success: false, error: 'እቃው አልተገኘም' });
+      return;
+    }
+
+    const hasActiveLoadings = cargoItem.loadings.some((l: any) => l.isActive);
+    if (hasActiveLoadings) {
+      res.status(400).json({ success: false, error: '⚠️ ይህ እቃ መኪና ላይ ተጭኗል፤ መጀመሪያ ከመኪና ያውርዱት!' });
+      return;
+    }
+
+    await prisma.$transaction([
+      prisma.loading.deleteMany({ where: { cargoItemId } }),       // የወረዱ (inactive) ታሪኮች
+      prisma.shortageNote.deleteMany({ where: { cargoItemId } }),
+      prisma.cargoItem.delete({ where: { id: cargoItemId } })
+    ]);
+
+    res.json({ success: true, message: '🗑️ ድጋሚ የተመዘገበው እቃ ተሰርዟል' });
+  } catch (error: any) {
+    console.error('❌ እቃ ማጥፋት አልተቻለም:', error);
+    res.status(500).json({ success: false, error: 'እቃ ማጥፋት አልተቻለም' });
   }
 });
 

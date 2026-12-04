@@ -278,6 +278,20 @@ const removePackageFromModal = (pkgId: string) => {
   fetchWarehouseItems(warehousePage, true);
 };
 
+// 🗑️ በድጋሚ የተመዘገበ እቃ ማጥፊያ (ተጭኖ ያልጀመረ ብቻ)
+const deleteWarehouseItem = async (item: WarehouseRow) => {
+  const ok = window.confirm(
+    `⚠️ ይህን እቃ ሙሉ በሙሉ ማጥፋት ይፈልጋሉ?\n\nደረሰኝ፦ ${item.receiptNo}\nነጋዴ፦ ${item.merchantName}\nእቃ፦ ${item.description}\n\nይህ እርምጃ አይመለስም!`
+  );
+  if (!ok) return;
+  try {
+    const res = await apiDelete(`/warehouse-items/${item.id}`);
+    showToast(res.message || '🗑️ እቃው ተሰርዟል', 'info');
+    fetchWarehouseItems(warehousePage);
+    if (activeTruck?.id) fetchDashboardStats(activeTruck.id, true);
+  } catch (e) { showApiError(e); }
+};
+
   const handleSourceChange = (itemId: string, sourceValue: string) => {
     let defaultMethod = '';
     if (sourceValue === 'መኪናው ጭኖት የመጣ') defaultMethod = 'መኪናው ጭኖት የመጣው';
@@ -1075,6 +1089,7 @@ const togglePayoutCollapse = (truckId: string) => {
         {shortage.hasShortage ? '⚠️ ሪፖርት አጥፋ' : '⚠️ ቅነሳ ሪፖርት'}
       </button>
     )}
+        <button type="button" onClick={() => deleteWarehouseItem(item)} style={{ width: '100%', padding: '4px 3px', backgroundColor: '#fff1f2', color: '#be123c', border: '1px solid #fecdd3', borderRadius: '4px', fontSize: '9.5px', fontWeight: 'bold', cursor: 'pointer' }}>🗑️ አጥፋ </button>
   </div>
 </td>
                           </tr>
